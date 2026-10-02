@@ -69,6 +69,10 @@ Alignment is preserved when a cell also uses a date or datetime format.
 Sheets accept `mergeCells: ["A1:D1", "B2:D2"]` to merge cell ranges.
 Place the value in the top-left cell of each range.
 
+To export untrusted text, set `formulas: false` on the workbook.
+Strings starting with `=` are then literal text, including styled cells.
+The default retains formula detection for existing workbooks.
+
 ## Contributing
 
 Follow [Coding Style Guide](https://github.com/litejs/litejs/wiki/Style-Guide),
