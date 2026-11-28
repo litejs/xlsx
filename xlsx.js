@@ -103,6 +103,7 @@
 				i++
 				sheet = dataArr(sheet)
 				var cols = sheet.cols
+				, merge = sheet.mergeCells
 				, width = 0
 				, rowIndex = 0
 				, freeze = sheet.freeze
@@ -155,9 +156,7 @@
 							(w, col) => w ? assign({ min: col + 1, max: col + 1 }, isStr(w) ? { width: w, customWidth: 1 } : w) : 0
 						).filter(isTruthy)}) : '') +
 						'<sheetData>' + sheetData + '</sheetData>' +
-						(sheet.mergeCells && sheet.mergeCells.length ? toXml('mergeCells', { count: sheet.mergeCells.length }, {
-							mergeCell: sheet.mergeCells.map(ref => ({ ref }))
-						}) : '') + '</worksheet>'
+						(merge && merge[0] ? toXml('mergeCells', { count: merge.length }, { mergeCell: merge.map(ref => ({ ref })) }) : '') + '</worksheet>'
 				}
 			}
 		)
