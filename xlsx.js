@@ -20,8 +20,8 @@
 	, toCol = num => (num > 25 ? toCol((0 | num / 26) - 1) : '') + String.fromCharCode(65 + num % 26)
 	, toColor = c => isStr(c) ? { rgb: normalizeRgb(c) } : assign({}, c, { rgb: normalizeRgb(c.rgb) })
 	, toXml = (name, attrs, childs) => (
-		attrs = mapEntries(attrs, a => a[1] != null ? a[0] + '="' + esc(a[1]) + '"' : '', ' '),
-		childs = mapEntries(childs, a => a[1] && a[1].map(b => toXml(a[0], b)).join(''), ''),
+		attrs = mapEntries(attrs, a => a[1] != null && !a[1].map ? a[0] + '="' + esc(a[1]) + '"' : '', ' '),
+		childs = mapEntries(childs, a => a[1] && a[1].map && a[1].map(b => toXml(a[0], b, b)).join(''), ''),
 		'<' + (attrs ? name + ' ' + attrs : name) + (childs ? '>' + childs + '</' + name + '>' : '/>')
 	)
 	, toOrderXml = (name, child, arr, order, fn) => toXml(name, { count: arr.length }, arr.map(
@@ -72,7 +72,7 @@
 				bgColor: normalizeRgb(newFill.bgColor)
 			}
 			a[1] = xf.push({
-				alignment: a[1].alignment,
+				alignment: a[1].alignment && [a[1].alignment],
 				applyAlignment: a[1].alignment ? 1 : UNDEF,
 				fontId: newFont ? font.push(newFont) - 1 : 0,
 				applyFont: newFont ? 1 : UNDEF,
@@ -192,11 +192,7 @@
 					(k, v) => toXml(k, { style: v && v.style || v }, v && v.color ? { color: [toColor(v.color)] } : 0)
 				) +
 				'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
-				toXml('cellXfs', { count: xf.length }, xf.map(
-					f => toXml('xf', assign({}, f, { alignment: UNDEF }), {
-						alignment: f.alignment ? [f.alignment] : UNDEF
-					})
-				).join('')) +
+				toXml('cellXfs', { count: xf.length }, { xf }) +
 				'<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
 				'</styleSheet>'
 			},
