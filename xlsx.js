@@ -209,6 +209,7 @@
 	exports.createFiles = createFiles
 	exports.createXlsx = (workbook, opts, next) => createZip(createFiles(workbook), opts, next)
 
-// this is `exports` in module and `window` in browser
-})(this, Object) // jshint ignore:line
+// this is `exports` in module and `window` in browser, globalThis for service-worker in module mode
+/* c8 ignore next */
+})(this || globalThis, Object) // jshint ignore:line
 
