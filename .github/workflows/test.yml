@@ -11,7 +11,7 @@ jobs:
     - run: npx c8 -r lcovonly -r text --check-coverage --100 npm test
     - run: node --import=@litejs/cli/test.js test/load.mjs
     - run: npx lj lint
-    - run: npx tsc -p test/tsconfig.json --noEmit
+    - run: npx -p typescript tsc -p test/tsconfig.json --noEmit
     - run: npm run validate-snaps
     - uses: coverallsapp/github-action@v2
       name: Upload to coveralls.io

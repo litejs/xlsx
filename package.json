@@ -1,6 +1,6 @@
 {
   "name": "@litejs/xlsx",
-  "version": "26.8.0",
+  "version": "26.11.0",
   "description": "Lightweight (<10KB) XLSX file creator for Browser and Node.js",
   "license": "MIT",
   "author": "Lauri Rooden <lauri@rooden.ee>",
@@ -23,9 +23,9 @@
     "validate-snaps": "node test/validate-snaps.js"
   },
   "devDependencies": {
-    "@litejs/cli": "26.6.0"
+    "@litejs/cli": "26.8.0"
   },
   "dependencies": {
-    "@litejs/zip": "26.8.0"
+    "@litejs/zip": "26.11.0"
   }
 }
