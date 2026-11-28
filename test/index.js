@@ -61,6 +61,15 @@ describe("xlsx", function() {
 		assert.end()
 	})
 
+	test("text cell is literal", function(assert) {
+		var sheet = sheet1([['=SUM(A1)', { text: '=1+1' }, { style: 'bold', text: '=2+2' }, { style: 'bold', value: '=3+3' }]])
+		assert.ok(sheet.includes('<f>SUM(A1)</f>'), 'plain string is formula')
+		assert.ok(sheet.includes('<c r="B1" t="inlineStr"><is><t>=1+1</t>'), 'text is literal')
+		assert.ok(sheet.includes('<c r="C1" s="3" t="inlineStr"><is><t>=2+2</t>'), 'styled text is literal')
+		assert.ok(sheet.includes('<f>3+3</f>'), 'styled value is formula')
+		assert.end()
+	})
+
 	function sheet1(data, sheet) {
 		return createFiles({ sheets: [{ data, ...sheet }] }).find(f => f.name === 'xl/worksheets/sheet1.xml').content
 	}

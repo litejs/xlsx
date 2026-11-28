@@ -72,6 +72,7 @@ Place the value in the top-left cell of each range.
 To export untrusted text, set `formulas: false` on the workbook.
 Strings starting with `=` are then literal text, including styled cells.
 The default retains formula detection for existing workbooks.
+For one cell, use `text` instead of `value`: `{ style: "bold", text: "=SUM(C1:C3)" }`.
 
 ## Contributing
 

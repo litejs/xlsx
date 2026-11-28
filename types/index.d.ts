@@ -55,6 +55,7 @@ export interface StyleDef {
 
 export interface CellObject {
 	value?: string | number | boolean | Date | null
+	text?: string
 	style?: string
 	format?: "date" | "datetime"
 }

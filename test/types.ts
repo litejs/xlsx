@@ -17,7 +17,7 @@ var workbook: Workbook = {
 				["Apple", 1.99, 10],
 				["Banana", 0.99, null],
 				{ hidden: true, data: ["hidden row"] },
-				{ height: 25, data: [{ style: "bold", value: "Total" }, { format: "date", value: new Date() }] },
+				{ height: 25, data: [{ style: "bold", value: "Total" }, { format: "date", value: new Date() }, { text: "=literal" }] },
 				null,
 			]
 		},
